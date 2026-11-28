@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="CustomerManagement.Application/CustomerManagement.Application.csproj" />
   <Project Path="CustomerManagement.Domain/CustomerManagement.Domain.csproj" />
+  <Project Path="CustomerManagement.Infraestructure/CustomerManagement.Infraestructure.csproj" />
 </Solution>
