@@ -2,11 +2,11 @@
 
 namespace CustomerManagement.Domain.ValueObjects
 {
-    public record CustomerName
+    public record CustomerFirstName
     {
         public string Value { get; }
 
-        public CustomerName(string value)
+        public CustomerFirstName(string value)
         {
             if (string.IsNullOrWhiteSpace(value))
             {
