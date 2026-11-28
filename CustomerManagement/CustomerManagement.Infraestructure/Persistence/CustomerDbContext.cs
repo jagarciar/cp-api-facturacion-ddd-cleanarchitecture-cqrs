@@ -19,7 +19,8 @@ namespace CustomerManagement.Infraestructure.Persistence
             base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Customer>(entity =>
             {
-                entity.HasKey(e => new { e.Id, e.DocType, e.DocNumber });
+                entity.HasKey(e => e.Id);
+                entity.HasIndex(e => new {e.DocType, e.DocNumber }).IsUnique();
                 entity.Property(e => e.DocType).IsRequired();
                 entity.Property(e => e.DocNumber).IsRequired();
                 entity.OwnsOne(e => e.FirstName, firstName =>

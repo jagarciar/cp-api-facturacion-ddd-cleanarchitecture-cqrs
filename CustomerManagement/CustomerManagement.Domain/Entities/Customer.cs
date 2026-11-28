@@ -11,6 +11,11 @@ namespace CustomerManagement.Domain.Entities
         public CustomerDocType DocType { get; private set; }
         public string DocNumber { get; private set; }
 
+        private Customer()
+        {
+
+        }
+
         public Customer(CustomerFirstName firstName, CustomerLastName lastName, CustomerAge age, CustomerDocType docType, string docNumber)
         {
             this.Validate(firstName, lastName, age, docType, docNumber);

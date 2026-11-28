@@ -1,0 +1,17 @@
+@CustomerManagement.API_HostAddress = http://localhost:5256/api
+
+### Get all customers
+GET {{CustomerManagement.API_HostAddress}}/customers
+Accept: application/json
+
+### Create customer
+POST {{CustomerManagement.API_HostAddress}}/customers
+content-type : application/json
+
+{
+  "name": "John",
+  "lastName": "Doe",
+  "age": 30,
+  "docType": 1,
+  "docNumber": "123456789"
+}

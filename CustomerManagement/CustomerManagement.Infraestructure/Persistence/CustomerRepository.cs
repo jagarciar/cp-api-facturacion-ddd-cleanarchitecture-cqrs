@@ -47,14 +47,8 @@ namespace CustomerManagement.Infraestructure.Persistence
 
         public async Task<Customer?> UpdateCustomerAsync(Customer customer)
         {
-            var existingCustomer = await _dbContext.Customers.FirstOrDefaultAsync(x => x.Id == customer.Id);
-            if(existingCustomer != null)
-            {
-                _dbContext.Customers.Update(customer);
-                await _dbContext.SaveChangesAsync();
-                return customer;
-            }
-            return null;
+            await _dbContext.SaveChangesAsync();
+            return customer;
         }
     }
 }
