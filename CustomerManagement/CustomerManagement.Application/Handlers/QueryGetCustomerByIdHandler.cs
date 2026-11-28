@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using CustomerManagement.Application.Exceptions;
 using CustomerManagement.Application.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace CustomerManagement.Application.Handlers
             var customer = await _customerRepository.GetCustomerByIdAsync(query.Id);
             if (customer == null)
             {
-                throw new Exception($"Customer with ID {query.Id} not found.");
+                throw new ExceptionApplication($"Customer with ID {query.Id} not found.");
             }
             return _mapper.Map<DTOs.GetCustomerByIdResponse>(customer);
         }

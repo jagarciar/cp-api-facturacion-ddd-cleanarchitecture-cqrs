@@ -1,6 +1,7 @@
 ﻿
 
 using CustomerManagement.Application.Commands;
+using CustomerManagement.Application.Exceptions;
 using CustomerManagement.Application.Interfaces;
 
 namespace CustomerManagement.Application.Handlers
@@ -14,14 +15,14 @@ namespace CustomerManagement.Application.Handlers
             _customerRepository = customerRepository;
         }
 
-        public async Task Handle(CommandDeleteCustomer command)
+        public async Task<bool> Handle(CommandDeleteCustomer command)
         {
             var customer = await _customerRepository.GetCustomerByIdAsync(command.Id);
             if (customer == null)
             {
-                throw new Exception($"Customer with ID {command.Id} not found.");
+                throw new ExceptionApplication($"Customer with ID {command.Id} not found.");
             }
-            await _customerRepository.DeleteCustomerAsync(command.Id);
+            return await _customerRepository.DeleteCustomerAsync(command.Id);
         }
     }
 }
